@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Text Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Grid background -->
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">◈ TextAI</span>
+      <span class="badge-beta">BETA</span>
+    </div>
+    <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+      <span class="theme-icon">☀</span>
+    </button>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="hero-line">Intelligent</span>
+        <span class="hero-line accent">Text Completion</span>
+      </h1>
+      <p class="hero-sub">Type anything — get 3–5 AI-powered predictions instantly.</p>
+    </section>
+
+    <div class="card">
+      <div class="input-area">
+        <label for="user-input" class="input-label">Your text</label>
+        <textarea
+          id="user-input"
+          placeholder="Start typing here… e.g. 'The future of technology is'"
+          rows="4"
+          spellcheck="true"
+        ></textarea>
+        <div class="input-meta">
+          <span id="char-count">0 characters</span>
+          <button id="clear-btn" class="btn-icon" title="Clear">✕</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="predict-btn" class="btn-primary-glow">
+          <span class="btn-text">Generate suggestions</span>
+          <span class="btn-spinner" hidden>⟳</span>
+        </button>
+        <button id="random-btn" class="btn-ghost-mono" title="Try a random prompt">
+          <span>↯ Random prompt</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="results-section" class="results-section" hidden>
+      <div class="results-header">
+        <h2>Suggestions</h2>
+        <div class="results-meta">
+          <span id="ai-badge" class="badge-source"></span>
+          <button id="copy-all-btn" class="btn-ghost-mono btn-sm">Copy all</button>
+        </div>
+      </div>
+      <div id="results-list" class="results-list"></div>
+    </div>
+
+    <div id="error-box" class="error-box" hidden>
+      <span class="error-icon">⚠</span>
+      <span id="error-msg"></span>
+    </div>
+
+    <!-- Multi-predict panel -->
+    <details class="multi-panel">
+      <summary>
+        <span>⊞ Batch mode</span>
+        <span class="multi-hint">predict multiple at once</span>
+      </summary>
+      <div class="multi-body">
+        <p class="multi-desc">Enter up to 5 prompts, one per line.</p>
+        <textarea id="multi-input" rows="5" placeholder="The best way to learn…&#10;What if we could…&#10;Technology is changing…"></textarea>
+        <button id="multi-btn" class="btn-primary-glow">Run batch</button>
+        <div id="multi-results" class="multi-results"></div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="footer">
+    <span>◈ TextAI — powered by AI</span>
+    <span>No data is stored or logged</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
